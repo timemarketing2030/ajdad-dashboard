@@ -21,6 +21,7 @@
   @keyframes r{to{transform:rotate(360deg)}}
   button{margin-top:12px;font:inherit;padding:8px 18px;border-radius:8px;border:1px solid #1d1b33;background:#1d1b33;color:#fff;cursor:pointer}
 </style>
+<script src="moved-banner.js"></script>
 </head>
 <body>
 <div class="box" id="box"><div class="sp"></div>جاري تحميل غرفة متابعة الإعلانات…</div>
@@ -39,7 +40,7 @@ var SHIM = '<script>(function(){var API=' + JSON.stringify(API) + ';var MAP={get
   'window.google={script:{run:mk(null,null)}};})();<\/script>';
 
 /* نفس وسوم التطبيق لازم تتحط جوه الصفحة اللي بتتكتب، عشان الموبايل يشوف اللوجو وزرار التثبيت */
-var APP_HEAD = '<meta name="theme-color" content="#5a4e42"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أرض الأجداد"><meta name="apple-mobile-web-app-status-bar-style" content="default">';
+var APP_HEAD = '<meta name="theme-color" content="#5a4e42"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أرض الأجداد"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script src="moved-banner.js"><\/script>';
 if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
 
 function fail(){
