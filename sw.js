@@ -1,12 +1,3 @@
-/* عامل خدمة بسيط: الصفحة دايمًا بتتجاب من النت (عشان الأرقام تبقى جديدة)،
-   ولو النت قاطع بيفتح آخر نسخة محفوظة من الصفحة نفسها. */
-const CACHE = 'ajdad-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
-self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;   // الأرقام من جوجل ما بتتخزنش
-  e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return r; })
-    .catch(() => caches.match(e.request).then(r => r || caches.match('./'))));
-});
+// الداشبورد القديم اتنقل للمنصة: بنمسح نسخته المتخزنة ونلغي الـ service worker (الكاش مشترك في الدومين، فبنمسح بتاعه هو بس).
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(caches.delete('ajdad-v1').then(() => self.registration.unregister())));
